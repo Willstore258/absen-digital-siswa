@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absen Digital Siswa</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    padding: 20px;
+  }
+  .container {
+    max-width: 400px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  h2 {
+    text-align: center;
+    color: #0066cc;
+  }
+  label {
+    font-weight: bold;
+  }
+  input, select, textarea, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+  button {
+    background: #0066cc;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #0055aa;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>📋 Absen Digital Siswa</h2>
+  
+  <form id="absenForm">
+    <label>Nama Siswa:</label>
+    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+
+    <label>Kelas:</label>
+    <select id="kelas" required>
+      <option value="">-- Pilih Kelas --</option>
+      <option value="X IPA 1">X ( SEPULUH ) </option>
+      <option value="XI IPS 1">XI ( SEBELAS )</option>
+      <option value="XII RPL">XII ( DUA BELAS )</option>
+    </select>
+
+    <label>Status Kehadiran:</label>
+    <select id="status" required>
+      <option value="">-- Pilih Status --</option>
+      <option value="Hadir">Hadir</option>
+      <option value="Izin">Izin</option>
+      <option value="Sakit">Sakit</option>
+      <option value="Alpa">Alpa</option>
+    </select>
+
+    <label>Keterangan (Opsional):</label>
+    <textarea id="keterangan" rows="3" placeholder="Tulis alasan jika tidak hadir..."></textarea>
+
+    <button type="submit">Kirim Absen via WhatsApp</button>
+  </form>
+</div>
+
+<script>
+  document.getElementById("absenForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nama = document.getElementById("nama").value;
+    const kelas = document.getElementById("kelas").value;
+    const status = document.getElementById("status").value;
+    const ket = document.getElementById("keterangan").value;
+
+    const nomor = "27835959060"; // tanpa tanda + di awal
+    const pesan = `*Laporan Absen Siswa*\n\n👤 Nama: ${nama}\n🏫 Kelas: ${kelas}\n📅 Status: ${status}\n📝 Keterangan: ${ket || "-"}\n\nTerkirim otomatis dari sistem absen digital.`;
+
+    const url = `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`;
+
+    window.open(url, '_blank'); // membuka WhatsApp
+  });
+</script>
+
+</body>
+</html>
